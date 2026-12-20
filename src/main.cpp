@@ -4,7 +4,7 @@
 // Renderer code added in later lessons must not depend on GLFW, so it can be
 // ported to MFC/WGL at the end of the curriculum (lesson 39).
 
-#include <glad/glad.h>
+#include <glad/gl.h>
 #include <GLFW/glfw3.h>
 
 #include <cstdio>
@@ -43,7 +43,7 @@ int main()
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
     // Load OpenGL function pointers through GLAD.
-    if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) {
+    if (!gladLoadGL(reinterpret_cast<GLADloadfunc>(glfwGetProcAddress))) {
         std::fprintf(stderr, "Failed to initialize GLAD\n");
         glfwTerminate();
         return 1;

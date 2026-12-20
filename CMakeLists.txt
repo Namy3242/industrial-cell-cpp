@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(industrial-cell-cpp CXX)
+project(industrial-cell-cpp C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -23,16 +23,16 @@ FetchContent_Declare(glm
 )
 FetchContent_MakeAvailable(glm)
 
-# --- GLAD: OpenGL function loader (generated for GL 3.3 Core) ---
-# glad 0.1.36 generates the loader at configure time via its CMakeLists.
-set(GLAD_PROFILE "core" CACHE STRING "" FORCE)
-set(GLAD_API "gl=3.3" CACHE STRING "" FORCE)
-set(GLAD_GENERATOR "c" CACHE STRING "" FORCE)
-FetchContent_Declare(glad
-    GIT_REPOSITORY https://github.com/Dav1dde/glad.git
-    GIT_TAG v0.1.36
-)
-FetchContent_MakeAvailable(glad)
+# --- GLAD: OpenGL function loader (gl:core=3.3, generated files committed) ---
+# Generated with glad2 2.0.8:
+#   python -m glad --api gl:core=3.3 \
+#       --extensions GL_EXT_texture_filter_anisotropic \
+#       --out-path third_party/glad c
+# Committing the generated files means configure needs no Python.
+# (glad 0.1.36 via FetchContent generates the loader at configure time
+# and fails on machines without Python in PATH.)
+add_library(glad STATIC third_party/glad/src/gl.c)
+target_include_directories(glad PUBLIC third_party/glad/include)
 
 add_executable(industrial-cell-cpp
     src/main.cpp

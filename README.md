@@ -17,7 +17,7 @@
 | ライブラリ | 役割 | 備考 |
 |---|---|---|
 | GLFW 3.4 | ウィンドウ生成・入力 | 学習用。MFC/WGL移植時に捨てる部分 |
-| GLAD (gl=3.3, core) | OpenGL関数ローダー | 移植後もそのまま使える |
+| GLAD 2.0.8生成物 (gl:core=3.3) | OpenGL関数ローダー | `third_party/glad/` に同梱。移植後もそのまま使える |
 | GLM 1.0.1 | 行列・ベクトル演算 | GLSLと同じ記法 |
 
 教材の軸は [LearnOpenGL](https://learnopengl.com/)。
@@ -26,8 +26,9 @@
 
 ## ビルド
 
-CMake 3.20以上とC++17コンパイラが必要。依存ライブラリはFetchContentで取得する
-（初回ビルド時にネットワーク接続が必要）。
+CMake 3.20以上、C++17コンパイラ、Gitが必要。GLFWとGLMはFetchContentで取得する
+（初回ビルド時にネットワーク接続が必要）。GLADは生成済みファイルを同梱しているので
+Pythonは不要。
 
 ```sh
 cmake -S . -B build
